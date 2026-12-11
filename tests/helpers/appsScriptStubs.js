@@ -2,7 +2,7 @@
  * In-memory doubles of the Apps Script services the shell uses (PropertiesService, Utilities,
  * SpreadsheetApp UI, LockService, ProsprScript), installed on `global` like Apps Script does.
  *
- * - Script properties are shared; user properties are per user (`env.switchUser('b')`, MT-15).
+ * - Script and document properties are shared; user properties are per user (`env.switchUser('b')`, MT-15).
  * - Prompts answer from a queue: `env.answerPrompts({ text: '123456' }, { button: 'CANCEL' })`.
  * - `env.withoutUi()` simulates a run from the script editor, where getUi() throws.
  */
@@ -22,6 +22,7 @@ function memoryStore() {
 function installAppsScriptStubs() {
   const env = {
     scriptStore: memoryStore(),
+    documentStore: memoryStore(),
     userStores: {},
     currentUser: 'a',
     menus: {},
@@ -75,6 +76,7 @@ function installAppsScriptStubs() {
 
   global.PropertiesService = {
     getScriptProperties: () => env.scriptStore,
+    getDocumentProperties: () => env.documentStore,
     getUserProperties: () => env.userStore()
   };
 
@@ -102,6 +104,9 @@ function installAppsScriptStubs() {
   global.LockService = { getDocumentLock: () => lock, getScriptLock: () => lock };
 
   global.ProsprScript = { onOpen: jest.fn() };
+
+  // Granular consent: requireScopes shows Google's prompt and ends the run when a scope is missing.
+  global.ScriptApp = { AuthMode: { FULL: 'FULL' }, requireScopes: jest.fn() };
 
   return env;
 }

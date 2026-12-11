@@ -1,7 +1,8 @@
 /**
  * @file Menu entry points (public functions, no trailing underscore) and their plumbing.
  *
- * Privileged actions go through runAdminAction_; today that is only report generation.
+ * Privileged actions go through runAdminAction_: generating the report and creating the client
+ * email draft.
  * Unlock, lock and first-time setup are not privileged by nature: they manage the gate itself.
  */
 
@@ -74,6 +75,56 @@ function generateMonthlyComparisonReport() {
     } finally {
       lock.releaseLock();
     }
+  });
+}
+
+/** Document property with the last client address used, offered again next time. */
+function clientEmailKey_() {
+  return 'CLIENT_EMAIL';
+}
+
+/** A single, plausible email address (Gmail does the real check when the draft is sent). */
+function isValidEmail_(text) {
+  return /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(String(text || ''));
+}
+
+/**
+ * Admin › Create client email draft…
+ * Asks for the client's address (remembering the last one for this file) and creates a Gmail
+ * draft with the month's summary. Nothing is sent: the admin reviews and sends it from Gmail.
+ *
+ * Google lets each user grant permissions one by one, so Gmail access may be missing even after
+ * authorising the script. requireScopes then shows Google's permission prompt and stops; it runs
+ * before runAdminAction_ so that its try/catch cannot swallow the prompt.
+ */
+function createClientEmailDraft() {
+  ScriptApp.requireScopes(ScriptApp.AuthMode.FULL, [getConfig_().GMAIL_SCOPE]);
+  return runAdminAction_('createClientEmailDraft', () => {
+    const cfg = getConfig_();
+    const text = cfg.UI;
+    const ui = SpreadsheetApp.getUi();
+    const store = PropertiesService.getDocumentProperties();
+    const last = store.getProperty(clientEmailKey_()) || '';
+
+    const question = last ? text.draftPromptWithLast.replace('{email}', last) : text.draftPrompt;
+    const response = ui.prompt(text.draftTitle, question, ui.ButtonSet.OK_CANCEL);
+    if (response.getSelectedButton() !== ui.Button.OK) return undefined; // cancelled: nothing happens
+
+    const recipient = response.getResponseText().trim() || last;
+    if (!recipient) {
+      safeAlert_(text.emailRequired);
+      return undefined;
+    }
+    if (!isValidEmail_(recipient)) {
+      safeAlert_(text.invalidEmail.replace('{email}', recipient));
+      return undefined;
+    }
+
+    const result = createReportDraft_(SpreadsheetApp.getActiveSpreadsheet(), cfg, recipient);
+    store.setProperty(clientEmailKey_(), recipient);
+    const done = text.draftDone.replace('{email}', recipient).replace('{subject}', result.subject);
+    safeAlert_(result.stats.warnings ? done + ' ' + text.draftWarnings.replace('{n}', result.stats.warnings) : done);
+    return result;
   });
 }
 
@@ -162,7 +213,7 @@ function setupAdminCode() {
 // Node/Jest only: Apps Script has no `module`, so this block is skipped there.
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    runAdminAction_, generateMonthlyComparisonReport, unlockAdmin, lockAdmin, setupAdminCode,
-    safeAlert_, safeToast_, isUserFacingError_
+    runAdminAction_, generateMonthlyComparisonReport, createClientEmailDraft, unlockAdmin, lockAdmin,
+    setupAdminCode, safeAlert_, safeToast_, isUserFacingError_, isValidEmail_
   };
 }

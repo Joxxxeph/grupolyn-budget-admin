@@ -41,6 +41,7 @@ function buildMenu_(unlocked, configured) {
   const menu = SpreadsheetApp.getUi().createMenu(text.menuTitle);
   if (unlocked) {
     menu.addItem(text.generate, 'generateMonthlyComparisonReport')
+      .addItem(text.emailDraft, 'createClientEmailDraft')
       .addSeparator()
       .addItem(text.lock, 'lockAdmin');
   } else {

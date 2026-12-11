@@ -274,6 +274,7 @@ function buildReportModel_(data, cfg, nowStr) {
 
   return {
     title: 'Monthly Budget Comparison',
+    period: data.period,
     subtitle: 'Period: ' + data.period + ' · Generated: ' + nowStr + ' · Threshold: ±' + threshold,
     summary: summary,
     results: results,

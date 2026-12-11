@@ -20,7 +20,7 @@ Hoja cliente ── proyecto vinculado original del cliente (menú **PROSPR**) �
 | Biblioteca `LynBudgetCore` | Proyecto gestionado de cada cliente |
 |---|---|
 | `core/` (lector, motor y escritura del reporte) y `Config` por defecto | Menú `Admin`, código de acceso, sesión, intentos y bloqueo |
-| API pública: `generateReport(ss, cfg)` y `getDefaultConfig()` | `LibraryBridge`: `generateReport_` → `LynBudgetCore.generateReport` |
+| API pública: `generateReport(ss, cfg)`, `createEmailDraft(ss, cfg, recipient)` y `getDefaultConfig()` | `LibraryBridge`: `generateReport_` → `LynBudgetCore.generateReport` y `createReportDraft_` → `LynBudgetCore.createEmailDraft` |
 | Sin `PropertiesService`, `CacheService` ni `LockService` | `ClientOverrides`: ajustes de ese cliente (p. ej. umbral 20 %) |
 
 **Por qué la autenticación no va en la biblioteca:**
@@ -35,7 +35,7 @@ El código del cliente es **el mismo** que `src/shell`. `deploy/build.js` lo emp
 |---|---|
 | `build.js` | `npm run build:deploy`. Genera la biblioteca (`library/build/`) y el paquete de archivos del cliente (`deployer/src/ShellBundle.js`), ambos desde `src/` |
 | `library/Api.js` | API pública de la biblioteca |
-| `client-shell/` | Puente con la biblioteca y manifiesto con permisos mínimos (solo la hoja y sus diálogos) |
+| `client-shell/` | Puente con la biblioteca y manifiesto con permisos mínimos (la hoja, sus diálogos y Gmail para el borrador al cliente) |
 | `deployer/src/` | La consola de despliegue: un proyecto de Apps Script vinculado a una hoja "LyN Deployment Console" |
 
 La consola tiene tres pestañas:
@@ -119,5 +119,5 @@ Si fallara, la **alternativa B**:
 - **Acceso de lectura:** todos los usuarios finales necesitan acceso de lectura a la biblioteca.
 - **Comprobación de edición:** se hace con `getAccess` sobre el usuario. Si el permiso de edición llega solo por un grupo, la hoja se reporta como "sin acceso" (falla del lado seguro).
 - **Cuotas:** las de la Apps Script API limitan cuántos proyectos se crean al día. La ejecución por tandas y reanudable lo absorbe.
-- **Permisos amplios de la consola:** necesita `drive` (comprobar acceso y guardar copias), `script.projects` y `script.external_request`. Es una herramienta interna de administración. Las hojas de los clientes solo piden acceso a la propia hoja y a sus diálogos.
+- **Permisos amplios de la consola:** necesita `drive` (comprobar acceso y guardar copias), `script.projects` y `script.external_request`. Es una herramienta interna de administración. Las hojas de los clientes solo piden acceso a la propia hoja, a sus diálogos y a Gmail (solo para crear el borrador).
 - **Biblioteca maestra de GrupoLyN:** si GrupoLyN prefiere usar su biblioteca maestra existente, se le añaden las funciones de `core/` y se cambia `LIBRARY` en `DeployConfig.js`. El resto del proceso no cambia.

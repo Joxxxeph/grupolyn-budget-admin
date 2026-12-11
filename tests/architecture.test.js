@@ -24,15 +24,15 @@ describe('layering', () => {
     expect(source).not.toMatch(/\.getUi\(|\.toast\(|Browser\./);
   });
 
-  test('VarianceEngine is pure: no Apps Script services at all', () => {
-    expect(read('core/VarianceEngine.js')).not.toMatch(/\b(SpreadsheetApp|Utilities|PropertiesService|LockService|Session|GmailApp|DriveApp)\b/);
+  test.each(['core/VarianceEngine.js', 'core/EmailDraft.js'])('%s is pure: no Apps Script services at all', (file) => {
+    expect(read(file)).not.toMatch(/\b(SpreadsheetApp|Utilities|PropertiesService|LockService|Session|GmailApp|DriveApp)\b/);
   });
 });
 
 describe('admin gate', () => {
   test('privileged entry points go through runAdminAction_', () => {
     const source = read('shell/Entrypoints.js');
-    ['generateMonthlyComparisonReport'].forEach((name) => {
+    ['generateMonthlyComparisonReport', 'createClientEmailDraft'].forEach((name) => {
       expect(functionBody(source, name)).toMatch(/return runAdminAction_\(/);
     });
   });
@@ -43,12 +43,17 @@ describe('admin gate', () => {
     expect(body.indexOf('requireAdmin_()')).toBeLessThan(body.indexOf('fn()'));
   });
 
-  test('our code has no Gmail usage and no hard-coded admin code', () => {
+  test('Gmail is only used to create a draft, in one place; nothing is ever sent', () => {
     const ours = ['Config.js', ...filesIn('core'), ...filesIn('shell'), ...filesIn('tools')];
-    ours.forEach((file) => {
-      const source = read(file);
-      expect(source).not.toMatch(/GmailApp/);
-      expect(source).not.toMatch(/PROSPR2025/);
+    const usingGmail = ours.filter((file) => /GmailApp/.test(read(file)));
+    expect(usingGmail).toEqual(['core/Report.js']);
+    expect(read('core/Report.js').match(/GmailApp\.\w+/g)).toEqual(['GmailApp.createDraft']);
+    ours.forEach((file) => expect(read(file)).not.toMatch(/\.sendEmail\(|\.send\(\)|MailApp/));
+  });
+
+  test('no hard-coded admin code', () => {
+    ['Config.js', ...filesIn('core'), ...filesIn('shell'), ...filesIn('tools')].forEach((file) => {
+      expect(read(file)).not.toMatch(/PROSPR2025/);
     });
   });
 });

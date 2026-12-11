@@ -18,6 +18,18 @@ function generateReport(ss, cfg) {
 }
 
 /**
+ * Creates a Gmail draft for the client with the month's summary (nothing is sent).
+ * Runs with the calling client project's authorization, so that project needs the Gmail scope.
+ * @param {GoogleAppsScript.Spreadsheet.Spreadsheet=} ss the client spreadsheet (defaults to the active one)
+ * @param {Object=} cfg full configuration from the client shell; defaults to this library's own
+ * @param {string} recipient the client's email address
+ * @returns {{recipient:string, subject:string, stats:{categories:number, significant:number, warnings:number}}}
+ */
+function createEmailDraft(ss, cfg, recipient) {
+  return createReportDraft_(ss || SpreadsheetApp.getActiveSpreadsheet(), cfg || getConfig_(), recipient);
+}
+
+/**
  * Default configuration, so a client can start from it and override a few values.
  * @returns {Object}
  */

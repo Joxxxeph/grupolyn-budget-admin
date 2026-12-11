@@ -35,6 +35,7 @@ function getConfig_() {
     HASH_ITERATIONS: 500,
     LOCK_TIMEOUT_MS: 10000,
     CALL_TEMPLATE_ON_OPEN: true,   // also run ProsprScript.onOpen() to restore the template menus
+    GMAIL_SCOPE: 'https://mail.google.com/',   // Gmail permission for the client email draft
 
     // Where the data lives in the source sheet (docs/template-structure.md §9).
     SOURCE_LAYOUT: {
@@ -75,6 +76,7 @@ function getConfig_() {
       unlock: 'Unlock admin access…',
       setup: 'Set up admin code…',
       generate: 'Generate Monthly Comparison Report',
+      emailDraft: 'Create client email draft…',
       lock: 'Lock admin access',
       invalidCode: 'Invalid code.',
       lockedOut: 'Too many failed attempts. Try again in {n} minutes.',
@@ -97,7 +99,32 @@ function getConfig_() {
       codeSaved: 'Admin code saved. Use Admin › Unlock admin access… to start a session.',
       alreadyConfigured: 'An admin code is already configured. To reset it, the file owner deletes ADMIN_HASH in Extensions › Apps Script › Project Settings › Script properties.',
       notConfigured: 'No admin code is configured yet. Use Admin › Set up admin code… first.',
-      unexpectedError: 'Something went wrong: {message}'
+      unexpectedError: 'Something went wrong: {message}',
+      draftTitle: 'Client email draft',
+      draftPrompt: "Client's email address:",
+      draftPromptWithLast: "Client's email address (leave blank to use {email}):",
+      emailRequired: "Enter the client's email address. No draft was created.",
+      invalidEmail: '"{email}" is not a valid email address. No draft was created.',
+      draftDone: 'Draft ready in Gmail › Drafts, addressed to {email}: "{subject}". Review it and send it from Gmail.',
+      draftWarnings: 'Note: the data has {n} warning(s); check the Monthly Comparison Report before sending.'
+    },
+
+    // Client email (Admin › Create client email draft…). Placeholders: {period}, {threshold},
+    // {actual}, {planned}, {pct}, {direction}. Written for the client, in the template's language.
+    EMAIL: {
+      subject: 'Your monthly budget review: {period}',
+      greeting: 'Hi,',
+      intro: 'Here is your budget summary for {period}.',
+      bottomLine: 'Overall, spending was {actual} against a plan of {planned} ({pct} {direction} budget).',
+      bottomLineOnPlan: 'Overall, spending was {actual}, exactly on plan.',
+      bottomLineNoPlan: 'Overall, spending was {actual}.',
+      over: 'over',
+      under: 'under',
+      standoutsTitle: 'What stood out (differences of {threshold} or more)',
+      noStandouts: 'Everything stayed within {threshold} of plan this month.',
+      overviewTitle: 'Category overview',
+      closing: 'Let me know if you would like to go through any of these together.',
+      signature: 'Best regards,'
     }
   };
 }

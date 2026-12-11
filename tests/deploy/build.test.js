@@ -22,13 +22,13 @@ describe('library build', () => {
   test('contains Config, core/ and the public API, nothing from shell/ or tools/', () => {
     expect(files).toEqual([
       'Api.js', 'Config.js', 'appsscript.json',
-      'core/BudgetReader.js', 'core/Report.js', 'core/ReportWriter.js', 'core/VarianceEngine.js'
+      'core/BudgetReader.js', 'core/EmailDraft.js', 'core/Report.js', 'core/ReportWriter.js', 'core/VarianceEngine.js'
     ]);
   });
 
   test('public surface (functions without "_") is exactly the API', () => {
     const names = sources.flatMap(topLevelFunctions);
-    expect(names.filter((n) => !n.endsWith('_')).sort()).toEqual(['generateReport', 'getDefaultConfig']);
+    expect(names.filter((n) => !n.endsWith('_')).sort()).toEqual(['createEmailDraft', 'generateReport', 'getDefaultConfig']);
     expect(new Set(names).size).toBe(names.length);
   });
 
@@ -50,10 +50,16 @@ describe('client shell bundle', () => {
     expect(byName('Config').source).not.toContain('CALL_TEMPLATE_ON_OPEN: true');
   });
 
-  test('requests only the sheet and UI scopes', () => {
+  test('the Gmail scope requested at runtime is the one in the manifest', () => {
+    const { getConfig_ } = require('../../src/Config');
+    expect(JSON.parse(byName('appsscript').source).oauthScopes).toContain(getConfig_().GMAIL_SCOPE);
+  });
+
+  test('requests only the sheet, UI and Gmail scopes (Gmail: the client email draft)', () => {
     expect(JSON.parse(byName('appsscript').source).oauthScopes).toEqual([
       'https://www.googleapis.com/auth/spreadsheets.currentonly',
-      'https://www.googleapis.com/auth/script.container.ui'
+      'https://www.googleapis.com/auth/script.container.ui',
+      'https://mail.google.com/'
     ]);
   });
 
@@ -63,6 +69,7 @@ describe('client shell bundle', () => {
     const names = declared.map((d) => d[0]);
     expect(new Set(names).size).toBe(names.length);
     expect(declared.find((d) => d[0] === 'generateReport_')[1]).toBe('LibraryBridge');
+    expect(declared.find((d) => d[0] === 'createReportDraft_')[1]).toBe('LibraryBridge');
     expect(declared.find((d) => d[0] === 'clientOverrides_')[1]).toBe('ClientOverrides');
   });
 

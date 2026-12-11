@@ -20,7 +20,7 @@ const STATS = { categories: 16, significant: 10, warnings: 0 };
 
 const LOCKED_SETUP = [UI.unlock, UI.setup];
 const LOCKED = [UI.unlock];
-const UNLOCKED = [UI.generate, '---', UI.lock];
+const UNLOCKED = [UI.generate, UI.emailDraft, '---', UI.lock];
 
 let env;
 beforeEach(() => {
@@ -49,7 +49,7 @@ describe('onOpen (MT-01)', () => {
     expect(adminMenu()).toEqual(LOCKED);
   });
 
-  test('valid session: Generate, separator, Lock', () => {
+  test('valid session: Generate, Email draft, separator, Lock', () => {
     unlocked();
     menu.onOpen({});
     expect(adminMenu()).toEqual(UNLOCKED);
@@ -271,5 +271,93 @@ describe('generateMonthlyComparisonReport', () => {
     expect(env.alerts).toEqual([UI.unexpectedError.replace('{message}', 'x is undefined')]);
     expect(console.error).toHaveBeenCalled();
     expect(env.lockReleases).toBe(1);
+  });
+});
+
+describe('createClientEmailDraft', () => {
+  const DRAFT = { recipient: 'client@example.com', subject: 'Your monthly budget review: Jan 2025', stats: STATS };
+  beforeEach(() => {
+    global.createReportDraft_ = jest.fn((ss, c, recipient) => Object.assign({}, DRAFT, { recipient }));
+  });
+  const done = (email) => UI.draftDone.replace('{email}', email).replace('{subject}', DRAFT.subject);
+
+  test('requires an admin session: nothing is asked or created without it', () => {
+    configure();
+    entry.createClientEmailDraft();
+    expect(env.prompts).toEqual([]);
+    expect(createReportDraft_).not.toHaveBeenCalled();
+    expect(env.alerts).toEqual([UI.sessionRequired]);
+  });
+
+  test('asks for the address, creates the draft and remembers the address for this file', () => {
+    unlocked();
+    env.answerPrompts({ text: '  client@example.com ' });
+    entry.createClientEmailDraft();
+    expect(ScriptApp.requireScopes).toHaveBeenCalledWith('FULL', [cfg.GMAIL_SCOPE]);
+    expect(env.prompts[0].message).toBe(UI.draftPrompt);
+    expect(createReportDraft_).toHaveBeenCalledWith(env.activeSpreadsheet, expect.objectContaining({ EMAIL: cfg.EMAIL }), 'client@example.com');
+    expect(env.alerts).toEqual([done('client@example.com')]);
+    expect(env.documentStore.getProperty('CLIENT_EMAIL')).toBe('client@example.com');
+  });
+
+  test('next time, a blank answer reuses the remembered address', () => {
+    unlocked();
+    env.documentStore.setProperty('CLIENT_EMAIL', 'client@example.com');
+    env.answerPrompts({ text: '' });
+    entry.createClientEmailDraft();
+    expect(env.prompts[0].message).toBe(UI.draftPromptWithLast.replace('{email}', 'client@example.com'));
+    expect(createReportDraft_).toHaveBeenCalledWith(env.activeSpreadsheet, expect.anything(), 'client@example.com');
+  });
+
+  test('Gmail permission not granted yet: Google\'s prompt ends the run before anything is asked or created', () => {
+    unlocked();
+    ScriptApp.requireScopes.mockImplementation(() => { throw new Error('Authorization is required to perform that action.'); });
+    expect(() => entry.createClientEmailDraft()).toThrow('Authorization is required');
+    expect(env.prompts).toEqual([]);
+    expect(createReportDraft_).not.toHaveBeenCalled();
+    expect(env.alerts).toEqual([]); // not swallowed into a "Something went wrong" alert
+  });
+
+  test('cancelling creates nothing', () => {
+    unlocked();
+    env.answerPrompts({ button: 'CANCEL' });
+    entry.createClientEmailDraft();
+    expect(createReportDraft_).not.toHaveBeenCalled();
+    expect(env.alerts).toEqual([]);
+  });
+
+  test.each([
+    ['blank with nothing remembered', '', UI.emailRequired],
+    ['not an address', 'client.example.com', UI.invalidEmail.replace('{email}', 'client.example.com')],
+    ['two addresses', 'a@x.com, b@y.com', UI.invalidEmail.replace('{email}', 'a@x.com, b@y.com')]
+  ])('%s: explains it and creates nothing', (label, answer, message) => {
+    unlocked();
+    env.answerPrompts({ text: answer });
+    entry.createClientEmailDraft();
+    expect(createReportDraft_).not.toHaveBeenCalled();
+    expect(env.alerts).toEqual([message]);
+    expect(env.documentStore.getProperty('CLIENT_EMAIL')).toBeNull();
+  });
+
+  test('if the data has warnings, the admin is told to check the report before sending', () => {
+    unlocked();
+    createReportDraft_.mockReturnValue(Object.assign({}, DRAFT, { stats: { categories: 16, significant: 10, warnings: 2 } }));
+    env.answerPrompts({ text: 'client@example.com' });
+    entry.createClientEmailDraft();
+    expect(env.alerts).toEqual([done('client@example.com') + ' ' + UI.draftWarnings.replace('{n}', 2)]);
+  });
+
+  test('a data error (e.g. the source tab was renamed) is shown as-is and nothing is remembered', () => {
+    unlocked();
+    const message = UI.sourceMissing.replace('{name}', cfg.SOURCE_SHEET);
+    createReportDraft_.mockImplementation(() => {
+      const error = new Error(message);
+      error.name = 'BudgetReadError';
+      throw error;
+    });
+    env.answerPrompts({ text: 'client@example.com' });
+    entry.createClientEmailDraft();
+    expect(env.alerts).toEqual([message]);
+    expect(env.documentStore.getProperty('CLIENT_EMAIL')).toBeNull();
   });
 });

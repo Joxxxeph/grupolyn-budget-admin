@@ -1,150 +1,77 @@
-# Manual de uso — Menú Admin y Reporte Comparativo Mensual
+# Manual de uso
 
-Este manual explica cómo usar las dos funciones nuevas de la hoja de planificación financiera:
+Cómo usar el menú **Admin**, el **Reporte Comparativo Mensual** y el **correo para el cliente**. No hace falta saber programar.
 
-- el menú **Admin**, que se desbloquea con un código de administrador;
-- el **Reporte Comparativo Mensual** (pestaña `Monthly Comparison Report`), que compara lo real con lo planificado en cada categoría de la pestaña `Monthly Budget`.
+## 1. Desbloquear
 
-No hace falta saber programar ni abrir el editor de código.
+1. Pulsa **Admin › Unlock admin access…**, escribe el código de acceso (se entrega por separado) y pulsa **Aceptar**.
+2. El menú cambia y muestra **Generate Monthly Comparison Report**, **Create client email draft…** y **Lock admin access**.
 
----
+![Menú desbloqueado](images/manual-admin-menu.png)
 
-## 1. Primer uso: crear el código de administrador
+- La primera vez, Google pide permiso y puede avisar de que *"no ha verificado esta aplicación"*. Es normal: pulsa **Configuración avanzada › Ir a … › Permitir**.
+- El desbloqueo es **personal** y dura **30 minutos**.
+- Tras **5 códigos incorrectos** seguidos, hay que esperar 15 minutos.
 
-Solo se hace **una vez por hoja**, normalmente lo hace la persona propietaria.
+## 2. Generar el reporte
 
-1. Abre la hoja. En la barra de menús aparece **Admin** (junto a **\*\*PROSPR\*\***, el menú original de la plantilla).
-2. Pulsa **Admin › Set up admin code…**
-3. Escribe un código de **al menos 6 caracteres** y pulsa **Aceptar**.
-
-   ![Elegir el código](test-evidence/setup-admin-code-1.png)
-
-4. Escríbelo **otra vez** para confirmarlo y pulsa **Aceptar**. Verás el mensaje *Admin code saved*.
-
-   ![Código guardado](test-evidence/setup-admin-code-2.png)
-
-> **Guarda el código en un lugar seguro.** No se puede recuperar: la hoja solo guarda una versión cifrada. Si se pierde, ver la sección 7.
->
-> La primera vez que uses el menú, Google puede mostrar *"Google no ha verificado esta aplicación"*. Es normal en scripts propios de una hoja: pulsa **Configuración avanzada › Ir a … (no seguro) › Permitir**.
-
-Una vez creado el código, la opción *Set up admin code…* desaparece del menú y ya no se puede usar para sobrescribirlo.
-
-## 2. Desbloquear el menú
-
-1. Pulsa **Admin › Unlock admin access…**
-
-   ![Menú bloqueado](test-evidence/MT-06-locked-menu.png)
-
-2. Escribe el código y pulsa **Aceptar**. Abajo a la derecha aparece *Admin unlocked for 30 minutes.*
-
-   ![Escribir el código](test-evidence/MT-02-unlock-prompt.png)
-
-3. El menú **Admin** cambia y muestra:
-   - **Generate Monthly Comparison Report**
-   - **Lock admin access**
-
-   ![Menú desbloqueado](test-evidence/MT-02-unlocked-menu.png)
-
-Detalles:
-
-- El desbloqueo es **personal**: si otra persona abre la hoja, ve el menú bloqueado y necesita el código.
-- La sesión dura **30 minutos**. Después, el menú vuelve a pedir el código.
-- Con un código incorrecto aparece *Invalid code.* y el menú no cambia. Tras **5 intentos fallidos** seguidos, el desbloqueo queda bloqueado **15 minutos** para esa persona.
-
-  ![Código incorrecto](test-evidence/MT-03-invalid-code.png)
-
-- Si pulsas **Cancelar**, no cambia nada y no cuenta como intento fallido.
-
-## 3. Generar el reporte
-
-1. En la pestaña `Monthly Budget`, comprueba el **año** y el **mes** seleccionados arriba (celdas *Year* y *Month*). El reporte usa siempre ese mes.
+1. En la pestaña **Monthly Budget**, elige arriba el **mes** y el **año**.
 2. Pulsa **Admin › Generate Monthly Comparison Report**.
-3. En unos segundos se abre la pestaña **Monthly Comparison Report**, justo después de `Monthly Budget`, y un aviso resume el resultado (*Report generated: 16 categories, 10 significant variances, 0 warnings.*).
+3. Se abre la pestaña **Monthly Comparison Report**.
 
-Puedes generarlo todas las veces que quieras (por ejemplo, después de cambiar de mes): la pestaña se **reemplaza**, nunca se duplica.
+Puedes generarlo las veces que quieras: la pestaña se reemplaza, nunca se duplica. Tus datos no se modifican.
 
-La pestaña `Monthly Budget` **no se modifica nunca**: el reporte solo lee sus datos.
+## 3. Leer el reporte
 
-## 4. Cómo leer el reporte
+![Reporte](images/manual-report.png)
 
-![Reporte, parte 1](test-evidence/MT-10-regenerated-1.png)
+- **Una fila por categoría:** lo real (*Actual*), lo planificado (*Planned*) y la diferencia en dinero y en %.
+- **Status:**
+  - *Over* o *Under budget*: la desviación es del 15 % o más.
+  - *Within threshold*: la desviación es menor del 15 %.
+- **Explicación:** debajo de cada desviación importante aparece una frase y los gastos que la causaron, en negrita.
+- **Colores:** rojo es mala noticia para el cliente y verde es buena. Ahorro y deuda van sin color.
+- **Bloques:** gastos, ingresos y ahorro van por separado, cada uno con su total.
 
-**Cabecera**
+## 4. Crear el correo para el cliente
 
-- **Fila 2:** mes analizado, fecha y hora de generación y umbral usado (±15 %).
-- **Fila 3:** resumen, por ejemplo *10 of 16 categories show a significant variance*.
+1. Pulsa **Admin › Create client email draft…**
+2. Escribe el correo del cliente y pulsa **Aceptar**. La hoja lo recuerda: la próxima vez basta con dejarlo en blanco.
+3. Abre **Gmail › Borradores**: ahí está el correo con el resumen del mes, listo para revisar y enviar.
 
-**Tabla** (una fila por categoría principal: Shelter, Food & Supplies, Medical…)
+![Borrador en Gmail](images/manual-email-draft.png)
 
-| Columna | Significado |
+- El correo **no se envía solo**: lo envías tú desde Gmail cuando lo hayas revisado.
+- La primera vez, Google pide permiso para usar Gmail: marca la casilla de Gmail (o "Seleccionar todo"), pulsa **Continuar** y vuelve a pulsar la opción del menú. Solo se usa para crear el borrador.
+- Si el aviso final menciona *warnings*, revisa la pestaña del reporte antes de enviar.
+
+## 5. Al terminar
+
+Pulsa **Admin › Lock admin access**. Si no lo haces, la sesión se cierra sola a los 30 minutos.
+
+## 6. Si algo falla
+
+| Mensaje | Qué hacer |
 |---|---|
-| Actual | Total real del mes (suma de sus conceptos) |
-| Planned | Total planificado (presupuesto) |
-| Variance | Actual − Planned |
-| Variance % | Variance sobre lo planificado. `—` si no había nada planificado |
-| Status | Ver la tabla de abajo |
+| *Invalid code.* | Revisa el código; distingue mayúsculas y minúsculas |
+| *Too many failed attempts…* | Espera los minutos que indica |
+| *Admin session required…* | Vuelve a desbloquear |
+| *"…" is not a valid email address.* | Escribe un solo correo válido |
+| *Sheet "Monthly Budget" not found…* | Devuelve a la pestaña el nombre `Monthly Budget` |
+| *A sheet named "Monthly Comparison Report" exists…* | Cambia el nombre de esa pestaña; el reporte no la sobrescribe |
 
-| Status | Significado |
-|---|---|
-| Over budget / Under budget | Gasto por encima / por debajo del plan en un **15 % o más** |
-| Within threshold | Hay diferencia, pero menor del 15 % |
-| On budget | Sin diferencia |
-| Unplanned spend / Unplanned | Hay importe real sin nada planificado |
-| Above plan / Below plan | Igual que Over/Under, para ingresos, ahorro y deuda |
-| Data issue | Algún importe de la categoría no es un número válido (ver *Data warnings*) |
+## 7. Hoja nueva o código perdido: crear el código
 
-**Explicaciones.** Debajo de cada categoría con una desviación significativa aparecen unas líneas en cursiva con la frase resumen y los **conceptos responsables** (en negrita), con el mismo formato que pide el enunciado:
+Solo hace falta en una hoja que todavía no tiene código, por ejemplo la copia de un cliente nuevo. Lo hace la persona dueña de la hoja.
 
-```text
-Food & Supplies is over budget by 21.5%.
-  - Grocery: $3,345.45 (Actual) vs $2,300 (Planned)
-```
+1. Pulsa **Admin › Set up admin code…** (esta opción solo aparece si la hoja no tiene código).
+2. Escribe un código de **6 caracteres o más**, pulsa **Aceptar** y repítelo para confirmarlo.
 
-Se muestran como máximo 3 conceptos: los que más empujan en la misma dirección que la categoría, hasta explicar el 80 % de la diferencia. Un concepto que compensa (por ejemplo, gastó menos dentro de una categoría que se pasó) no se señala como responsable.
+![Crear el código](images/manual-setup-code.png)
 
-**Colores**
+Guarda el código en un lugar seguro: **no se puede recuperar**.
 
-- En **gastos**: rojo = se gastó de más; verde = se gastó de menos.
-- En **ingresos**: verde = se ingresó más de lo previsto; rojo = menos.
-- En **ahorro y deuda**: sin color, porque más o menos no es necesariamente bueno ni malo.
-
-**Bloques.** El reporte tiene tres bloques, cada uno con su total: **Expenses**, **Income** y **Savings & Debt Repayment**. Los ingresos y el ahorro no se suman a los gastos.
-
-![Reporte, parte 2](test-evidence/MT-10-regenerated-2.png)
-
-**Data warnings.** Si algún dato de `Monthly Budget` no es válido (por ejemplo, texto en una celda de importe), el reporte se genera igualmente, marca la categoría como *Data issue* y lista al final la celda exacta que hay que revisar.
-
-## 5. Bloquear al terminar
-
-Pulsa **Admin › Lock admin access**. El menú vuelve a mostrar solo *Unlock admin access…*. Si no lo haces, la sesión se cierra sola a los 30 minutos.
-
-## 6. Mensajes y qué hacer
-
-| Mensaje | Qué significa | Qué hacer |
-|---|---|---|
-| *Invalid code.* | El código no es correcto | Revisa mayúsculas y minúsculas y vuelve a intentarlo |
-| *Too many failed attempts. Try again in N minutes.* | 5 intentos fallidos seguidos | Espera los minutos indicados |
-| *Admin session required…* | La sesión caducó o se bloqueó | Vuelve a desbloquear con el código |
-| *A report is already being generated…* | Otra persona está generando el reporte en ese momento | Espera unos segundos y repite |
-| *Sheet "Monthly Budget" not found…* | La pestaña de origen se renombró o se borró | Restaura el nombre `Monthly Budget`. No se cambió nada |
-| *A sheet named "Monthly Comparison Report" exists and was not created by this tool…* | Hay otra pestaña con ese nombre creada a mano | Renómbrala; el reporte nunca la sobrescribe |
-| *No admin code is configured yet…* | Aún no se creó el código | Usa *Set up admin code…* (sección 1) |
-
-## 7. Cambiar o recuperar el código (solo la persona propietaria)
-
-1. **Extensiones › Apps Script** › **Configuración del proyecto** (icono de engranaje).
-2. En **Propiedades de la secuencia de comandos**, borra `ADMIN_HASH` y `ADMIN_SALT`.
-3. Recarga la hoja: el menú **Admin** vuelve a mostrar *Set up admin code…*. Crea el código nuevo como en la sección 1.
-
-   ![Código nuevo](test-evidence/setup-admin-code-reset.png)
-
-## 8. Preguntas frecuentes
-
-**¿El código protege la hoja frente a cualquier persona?**
-No del todo. Es un control para el uso diario dentro de la hoja. Quien tiene permiso de **edición** puede abrir el editor de Apps Script. Para restringir de verdad, limita quién puede editar el archivo en Google Drive.
-
-**¿Se ve el código al escribirlo?**
-Sí, el cuadro de diálogo estándar de Google no lo oculta. Escríbelo sin nadie mirando.
-
-**¿El reporte cambia algo de mis datos?**
-No. Solo lee `Monthly Budget` y escribe en su propia pestaña, `Monthly Comparison Report`.
+**¿Se perdió el código?**
+1. Abre **Extensiones › Apps Script › Configuración del proyecto** (icono de engranaje).
+2. Borra `ADMIN_HASH` y `ADMIN_SALT` y guarda.
+3. Recarga la hoja y crea un código nuevo con los pasos de arriba.
