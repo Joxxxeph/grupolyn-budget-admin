@@ -1,0 +1,346 @@
+{
+  "period": "Jan 2025 (1/1/2025 – 1/31/2025) · View: Current",
+  "numberFormat": "_(* #,##0.00_);_(* \\(#,##0.00\\);_(* \"-\"??_);_(@_)",
+  "categories": [
+    {
+      "name": "Person 1",
+      "type": "income",
+      "row": 8,
+      "planned": 20000,
+      "actual": 0,
+      "items": [
+        { "name": "1. Salary 1 - After Tax", "planned": 20000, "actual": 0, "row": 9 },
+        { "name": "1. Salary 2 - After Tax", "planned": 0, "actual": 0, "row": 10 },
+        { "name": "1. Commissions", "planned": 0, "actual": 0, "row": 11 },
+        { "name": "1. Bonus", "planned": 0, "actual": 0, "row": 12 },
+        { "name": "1. Draw from Business", "planned": 0, "actual": 0, "row": 13 },
+        { "name": "1. HSA", "planned": 0, "actual": 0, "row": 14 },
+        { "name": "1. FSA", "planned": 0, "actual": 0, "row": 15 },
+        { "name": "1. Retirement", "planned": 0, "actual": 0, "row": 16 },
+        { "name": "1. Social Security", "planned": 0, "actual": 0, "row": 17 },
+        { "name": "1. Disability", "planned": 0, "actual": 0, "row": 18 },
+        { "name": "1. Unemployment", "planned": 0, "actual": 0, "row": 19 }
+      ],
+      "subtotal": { "planned": 20000, "actual": 0 },
+      "dataErrors": []
+    },
+    {
+      "name": "Person 2",
+      "type": "income",
+      "row": 23,
+      "planned": 0,
+      "actual": 25,
+      "items": [
+        { "name": "2. Salary 1 - After Tax", "planned": 0, "actual": 0, "row": 24 },
+        { "name": "2. Salary 2 - After Tax", "planned": 0, "actual": 0, "row": 25 },
+        { "name": "2. Commissions", "planned": 0, "actual": 0, "row": 26 },
+        { "name": "2. Bonus", "planned": 0, "actual": 0, "row": 27 },
+        { "name": "2. Draw from Business", "planned": 0, "actual": 25, "row": 28 },
+        { "name": "2. Retirement", "planned": 0, "actual": 0, "row": 29 },
+        { "name": "2. Social Security", "planned": 0, "actual": 0, "row": 30 },
+        { "name": "2. Disability", "planned": 0, "actual": 0, "row": 31 },
+        { "name": "2. Unemployment", "planned": 0, "actual": 0, "row": 32 }
+      ],
+      "subtotal": { "planned": 0, "actual": 25 },
+      "dataErrors": []
+    },
+    {
+      "name": "Other Income",
+      "type": "income",
+      "row": 36,
+      "planned": 800,
+      "actual": 19900,
+      "items": [
+        { "name": "Net Rental Income", "planned": 0, "actual": 0, "row": 37 },
+        { "name": "Tax Refunds", "planned": 0, "actual": 0, "row": 38 },
+        { "name": "Food Assistance", "planned": 0, "actual": 0, "row": 39 },
+        { "name": "Rent Assistance", "planned": 0, "actual": 0, "row": 40 },
+        { "name": "Family Assistance", "planned": 0, "actual": 19000, "row": 41 },
+        { "name": "Alimony / Child Support Rcvd", "planned": 800, "actual": 900, "row": 42 },
+        { "name": "Transfer From Savings Rcvd", "planned": 0, "actual": 0, "row": 43 },
+        { "name": "Hometap Debt", "planned": 0, "actual": 0, "row": 44 }
+      ],
+      "subtotal": { "planned": 800, "actual": 19900 },
+      "dataErrors": []
+    },
+    {
+      "name": "Shelter",
+      "type": "expense",
+      "row": 50,
+      "planned": 4009.94,
+      "actual": 3949.97,
+      "items": [
+        { "name": "Mortgage", "planned": 3567.29, "actual": 3567.29, "row": 51 },
+        { "name": "Home Equity", "planned": 0, "actual": 0, "row": 52 },
+        { "name": "Rent-", "planned": 0, "actual": 0, "row": 53 },
+        { "name": "Homeowners Insurance", "planned": 0, "actual": 0, "row": 54 },
+        { "name": "Real Estate Tax", "planned": 0, "actual": 0, "row": 55 },
+        { "name": "Utilities - Gas / Oil", "planned": 0, "actual": 0, "row": 56 },
+        { "name": "Utilities - Electric", "planned": 0, "actual": 0, "row": 57 },
+        { "name": "Utilities - Water / Sewer", "planned": 0, "actual": 0, "row": 58 },
+        { "name": "Utilities - Phone - Land", "planned": 0, "actual": 0, "row": 59 },
+        { "name": "Utilities - Phone - Mobile", "planned": 17.65, "actual": 17.65, "row": 60 },
+        { "name": "Utilities - Internet", "planned": 0, "actual": 0, "row": 61 },
+        { "name": "Garbage pick-up", "planned": 30, "actual": 30, "row": 62 },
+        { "name": "Landscaping", "planned": 0, "actual": 0, "row": 63 },
+        { "name": "Pool Maintenance", "planned": 0, "actual": 0, "row": 64 },
+        { "name": "Septic Maintenance", "planned": 0, "actual": 0, "row": 65 },
+        { "name": "Home Repairs", "planned": 250, "actual": 17.05, "row": 66 },
+        { "name": "Computer Apps", "planned": 0, "actual": 176.21, "row": 67 },
+        { "name": "Jewlery Insurance", "planned": 145, "actual": 141.77, "row": 68 }
+      ],
+      "subtotal": { "planned": 4009.94, "actual": 3949.97 },
+      "dataErrors": []
+    },
+    {
+      "name": "Food & Supplies",
+      "type": "expense",
+      "row": 72,
+      "planned": 3540,
+      "actual": 4301.42,
+      "items": [
+        { "name": "Grocery", "planned": 2300, "actual": 3345.45, "row": 73 },
+        { "name": "Meat & Fish", "planned": 0, "actual": 0, "row": 74 },
+        { "name": "Plastic Goods", "planned": 0, "actual": 0, "row": 75 },
+        { "name": "Cleaning Supplies", "planned": 0, "actual": 0, "row": 76 },
+        { "name": "Housekeeping Help", "planned": 500, "actual": 707, "row": 77 },
+        { "name": "Eating Out", "planned": 300, "actual": 70.25, "row": 78 },
+        { "name": "Health Food / Vitamins", "planned": 40, "actual": 0, "row": 79 },
+        { "name": "Household supplies", "planned": 200, "actual": 233.14, "row": 80 },
+        { "name": "Amazon", "planned": 200, "actual": -54.42, "row": 81 }
+      ],
+      "subtotal": { "planned": 3540, "actual": 4301.42 },
+      "dataErrors": []
+    },
+    {
+      "name": "Medical",
+      "type": "expense",
+      "row": 85,
+      "planned": 864.16,
+      "actual": 314.55,
+      "items": [
+        { "name": "Life Insurance", "planned": 49.16, "actual": 49.16, "row": 86 },
+        { "name": "Health Insurance", "planned": 0, "actual": 0, "row": 87 },
+        { "name": "Medical Deductible", "planned": 50, "actual": 0, "row": 88 },
+        { "name": "Medical Co-Pay / Out of Network", "planned": 0, "actual": 0, "row": 89 },
+        { "name": "Therapy", "planned": 500, "actual": 250, "row": 90 },
+        { "name": "Glasses / Lenses", "planned": 0, "actual": 0, "row": 91 },
+        { "name": "Dentist", "planned": 200, "actual": 0, "row": 92 },
+        { "name": "Chiropractor", "planned": 65, "actual": 0, "row": 93 },
+        { "name": "Pharmacy", "planned": 0, "actual": 15.39, "row": 94 }
+      ],
+      "subtotal": { "planned": 864.16, "actual": 314.55 },
+      "dataErrors": []
+    },
+    {
+      "name": "Education",
+      "type": "expense",
+      "row": 98,
+      "planned": 250,
+      "actual": 325,
+      "items": [
+        { "name": "Tuition - Boys", "planned": 250, "actual": 250, "row": 99 },
+        { "name": "Tuition - Girls", "planned": 0, "actual": 0, "row": 100 },
+        { "name": "Tuition - Seminary / College", "planned": 0, "actual": 0, "row": 101 },
+        { "name": "Tuition / Continuing Ed - P1", "planned": 0, "actual": 0, "row": 102 },
+        { "name": "Tuition / Continuing Ed - P2", "planned": 0, "actual": 0, "row": 103 },
+        { "name": "Bussing", "planned": 0, "actual": 75, "row": 104 },
+        { "name": "Tutoring", "planned": 0, "actual": 0, "row": 105 },
+        { "name": "Private Lessons", "planned": 0, "actual": 0, "row": 106 },
+        { "name": "Building Fund", "planned": 0, "actual": 0, "row": 107 },
+        { "name": "Dinner", "planned": 0, "actual": 0, "row": 108 },
+        { "name": "School supplies / seforim", "planned": 0, "actual": 0, "row": 109 },
+        { "name": "Nit Check", "planned": 0, "actual": 0, "row": 110 },
+        { "name": "School events / play", "planned": 0, "actual": 0, "row": 111 },
+        { "name": "Chanukah / Purim Teacher Gifts", "planned": 0, "actual": 0, "row": 112 }
+      ],
+      "subtotal": { "planned": 250, "actual": 325 },
+      "dataErrors": []
+    },
+    {
+      "name": "Personal Care",
+      "type": "expense",
+      "row": 116,
+      "planned": 980,
+      "actual": 588.48,
+      "items": [
+        { "name": "Gym", "planned": 250, "actual": 71.78, "row": 117 },
+        { "name": "Trainer", "planned": 100, "actual": 0, "row": 118 },
+        { "name": "Date Night", "planned": 0, "actual": 0, "row": 119 },
+        { "name": "Haircuts", "planned": 30, "actual": 33, "row": 120 },
+        { "name": "Shaitel", "planned": 0, "actual": 0, "row": 121 },
+        { "name": "Manicure  / Pedicure", "planned": 250, "actual": 278.7, "row": 122 },
+        { "name": "Massage", "planned": 200, "actual": 100, "row": 123 },
+        { "name": "Cosmetics", "planned": 50, "actual": 0, "row": 124 },
+        { "name": "Dry Cleaners", "planned": 100, "actual": 105, "row": 125 },
+        { "name": "Baby Sitting", "planned": 0, "actual": 0, "row": 126 }
+      ],
+      "subtotal": { "planned": 980, "actual": 588.48 },
+      "dataErrors": []
+    },
+    {
+      "name": "Clothing",
+      "type": "expense",
+      "row": 130,
+      "planned": 600,
+      "actual": 148.41,
+      "items": [
+        { "name": "Clothing", "planned": 300, "actual": 148.41, "row": 131 },
+        { "name": "Shoes", "planned": 0, "actual": 0, "row": 132 },
+        { "name": "Clothing Kids", "planned": 300, "actual": 0, "row": 133 }
+      ],
+      "subtotal": { "planned": 600, "actual": 148.41 },
+      "dataErrors": []
+    },
+    {
+      "name": "Transportation",
+      "type": "expense",
+      "row": 137,
+      "planned": 75,
+      "actual": 0,
+      "items": [
+        { "name": "Auto Insurance", "planned": 0, "actual": 0, "row": 138 },
+        { "name": "Car Payment 1", "planned": 0, "actual": 0, "row": 139 },
+        { "name": "Car Payment 2", "planned": 0, "actual": 0, "row": 140 },
+        { "name": "Car Rental", "planned": 0, "actual": 0, "row": 141 },
+        { "name": "Gas", "planned": 0, "actual": 0, "row": 142 },
+        { "name": "EZ Pass / Tolls", "planned": 0, "actual": 0, "row": 143 },
+        { "name": "Auto Repair", "planned": 0, "actual": 0, "row": 144 },
+        { "name": "Taxi / Uber / Bus", "planned": 75, "actual": 0, "row": 145 },
+        { "name": "Car Maintenance", "planned": 0, "actual": 0, "row": 146 }
+      ],
+      "subtotal": { "planned": 75, "actual": 0 },
+      "dataErrors": []
+    },
+    {
+      "name": "Entertainment/Vacation",
+      "type": "expense",
+      "row": 150,
+      "planned": 2510,
+      "actual": 2178.85,
+      "items": [
+        { "name": "Summer Camp", "planned": 0, "actual": 0, "row": 151 },
+        { "name": "Tips", "planned": 0, "actual": 0, "row": 152 },
+        { "name": "Camp supplies", "planned": 0, "actual": 0, "row": 153 },
+        { "name": "Bungalow", "planned": 0, "actual": 0, "row": 154 },
+        { "name": "Summer Trip", "planned": 0, "actual": 0, "row": 155 },
+        { "name": "Entertainment", "planned": 10, "actual": 136.99, "row": 156 },
+        { "name": "Vacation", "planned": 2500, "actual": 2041.86, "row": 157 }
+      ],
+      "subtotal": { "planned": 2510, "actual": 2178.85 },
+      "dataErrors": []
+    },
+    {
+      "name": "Holiday",
+      "type": "expense",
+      "row": 161,
+      "planned": 0,
+      "actual": 0,
+      "items": [
+        { "name": "Rosh Hashana/Yom Kippur", "planned": 0, "actual": 0, "row": 162 },
+        { "name": "Succos", "planned": 0, "actual": 0, "row": 163 },
+        { "name": "Chanukah", "planned": 0, "actual": 0, "row": 164 },
+        { "name": "Purim", "planned": 0, "actual": 0, "row": 165 },
+        { "name": "Pesach", "planned": 0, "actual": 0, "row": 166 },
+        { "name": "Shavuos", "planned": 0, "actual": 0, "row": 167 },
+        { "name": "Thanksgiving", "planned": 0, "actual": 0, "row": 168 }
+      ],
+      "subtotal": { "planned": 0, "actual": 0 },
+      "dataErrors": []
+    },
+    {
+      "name": "Other Expenses",
+      "type": "expense",
+      "row": 172,
+      "planned": 2202.65,
+      "actual": 2707.49,
+      "items": [
+        { "name": "Alimony / Child Support", "planned": 500, "actual": 500, "row": 173 },
+        { "name": "Adult / Married Children Support", "planned": 0, "actual": 0, "row": 174 },
+        { "name": "Aged Parents Support", "planned": 0, "actual": 0, "row": 175 },
+        { "name": "Other Sibling Support", "planned": 0, "actual": 0, "row": 176 },
+        { "name": "Charity / Maaser", "planned": 500, "actual": 750, "row": 177 },
+        { "name": "Gifts", "planned": 250, "actual": 273.79, "row": 178 },
+        { "name": "Taxes", "planned": 0, "actual": 0, "row": 179 },
+        { "name": "Accountant", "planned": 0, "actual": 0, "row": 180 },
+        { "name": "Bank Fees", "planned": 225, "actual": 221.93, "row": 181 },
+        { "name": "Credit Card Fees & Interest", "planned": 0, "actual": 79.77, "row": 182 },
+        { "name": "Abba Gifts", "planned": 0, "actual": 0, "row": 183 },
+        { "name": "Avi/ Kids", "planned": 0, "actual": 0, "row": 184 },
+        { "name": "Faigy- Gifts", "planned": 0, "actual": 52, "row": 185 },
+        { "name": "Moish Gifts", "planned": 210, "actual": 210, "row": 186 },
+        { "name": "Goldi Gift", "planned": 0, "actual": 0, "row": 187 },
+        { "name": "Blimi Gift", "planned": 0, "actual": 0, "row": 188 },
+        { "name": "Mommy Gift", "planned": 0, "actual": 0, "row": 189 },
+        { "name": "Malka/neitch", "planned": 0, "actual": 0, "row": 190 },
+        { "name": "Shea Gift", "planned": 0, "actual": 20, "row": 191 },
+        { "name": "Shea Cell", "planned": 17.65, "actual": 0, "row": 192 },
+        { "name": "Toby Gifts", "planned": 0, "actual": 600, "row": 193 },
+        { "name": "5% Just In Case", "planned": 500, "actual": 0, "row": 194 }
+      ],
+      "subtotal": { "planned": 2202.65, "actual": 2707.49 },
+      "dataErrors": []
+    },
+    {
+      "name": "Capital Expenses",
+      "type": "expense",
+      "row": 198,
+      "planned": 0,
+      "actual": 0,
+      "items": [
+        { "name": "Appliance Purchase", "planned": 0, "actual": 0, "row": 199 },
+        { "name": "Furniture Purchase", "planned": 0, "actual": 0, "row": 200 },
+        { "name": "Computer Purchase", "planned": 0, "actual": 0, "row": 201 },
+        { "name": "Exercise Equipment Purchase", "planned": 0, "actual": 0, "row": 202 },
+        { "name": "Chasunah / Bar Mitzva", "planned": 0, "actual": 0, "row": 203 },
+        { "name": "House Enhancment", "planned": 0, "actual": 0, "row": 204 }
+      ],
+      "subtotal": { "planned": 0, "actual": 0 },
+      "dataErrors": []
+    },
+    {
+      "name": "Savings",
+      "type": "savings",
+      "row": 209,
+      "planned": 3210.84,
+      "actual": 3048,
+      "items": [
+        { "name": "Cash Cushion (Emergency)", "planned": 0, "actual": 0, "row": 210 },
+        { "name": "Kids’ Savings", "planned": 0, "actual": 0, "row": 211 },
+        { "name": "Simcha Savings", "planned": 0, "actual": 0, "row": 212 },
+        { "name": "Home/Car Purchase", "planned": 0, "actual": 0, "row": 213 },
+        { "name": "Life Happens", "planned": 1000, "actual": 1000, "row": 214 },
+        { "name": "Blimi Savings", "planned": 250, "actual": 250, "row": 215 },
+        { "name": "Toby Savings", "planned": 500, "actual": 500, "row": 216 },
+        { "name": "Dm Account", "planned": 210.84, "actual": 0, "row": 217 },
+        { "name": "Vanguard- Retirment", "planned": 250, "actual": 0, "row": 218 },
+        { "name": "Trip/ Gift Savings", "planned": 500, "actual": 500, "row": 219 },
+        { "name": "Other Savings", "planned": 0, "actual": 48, "row": 220 },
+        { "name": "Retirement Savings", "planned": 250, "actual": 0, "row": 221 },
+        { "name": "Faigy Gift/savings", "planned": 250, "actual": 250, "row": 222 },
+        { "name": "Vanguard", "planned": 0, "actual": 500, "row": 223 }
+      ],
+      "subtotal": { "planned": 3210.84, "actual": 3048 },
+      "dataErrors": []
+    },
+    {
+      "name": "Debt Repayment",
+      "type": "savings",
+      "row": 227,
+      "planned": 2250,
+      "actual": 2250.9,
+      "items": [
+        { "name": "Opening Balance Credit Card", "planned": 0, "actual": 0, "row": 228 },
+        { "name": "Webster", "planned": 750, "actual": 750.9, "row": 229 },
+        { "name": "Hometap", "planned": 0, "actual": 0, "row": 230 },
+        { "name": "Art Vandalay", "planned": 0, "actual": 0, "row": 231 },
+        { "name": "Dasma", "planned": 1500, "actual": 1500, "row": 232 },
+        { "name": "Barry", "planned": 0, "actual": 0, "row": 233 },
+        { "name": "Agudah", "planned": 0, "actual": 0, "row": 234 }
+      ],
+      "subtotal": { "planned": 2250, "actual": 2250.9 },
+      "dataErrors": []
+    }
+  ],
+  "warnings": []
+}

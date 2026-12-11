@@ -1,0 +1,37 @@
+{
+  "name": "grupolyn-budget-admin",
+  "version": "1.0.0",
+  "description": "Admin menu with access control and a Monthly Comparison Report for the GrupoLyN budget template (Google Sheets + Apps Script).",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "push": "clasp push",
+    "pull": "clasp pull",
+    "open": "clasp open-script",
+    "build:deploy": "node deploy/build.js"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "<rootDir>/tests/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "src/Config.js",
+      "src/core/**/*.js",
+      "src/shell/**/*.js",
+      "deploy/build.js",
+      "deploy/deployer/src/**/*.js",
+      "!deploy/deployer/src/ShellBundle.js"
+    ]
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.4.1",
+    "jest": "^30.5.2"
+  }
+}
