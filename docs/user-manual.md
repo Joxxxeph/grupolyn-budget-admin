@@ -134,7 +134,9 @@ Pulsa **Admin › Lock admin access**. El menú vuelve a mostrar solo *Unlock ad
 
 1. **Extensiones › Apps Script** › **Configuración del proyecto** (icono de engranaje).
 2. En **Propiedades de la secuencia de comandos**, borra `ADMIN_HASH` y `ADMIN_SALT`.
-3. Recarga la hoja: el menú **Admin** vuelve a mostrar *Set up admin code…* (sección 1).
+3. Recarga la hoja: el menú **Admin** vuelve a mostrar *Set up admin code…*. Crea el código nuevo como en la sección 1.
+
+   ![Código nuevo](test-evidence/setup-admin-code-reset.png)
 
 ## 8. Preguntas frecuentes
 
