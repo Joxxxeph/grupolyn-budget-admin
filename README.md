@@ -13,7 +13,6 @@ Mejora de la plantilla de planificación financiera de GrupoLyN (Google Sheets +
 | [Enfoque técnico](docs/technical-approach.md) | Arquitectura, decisiones y suposiciones (1 página) |
 | [Despliegue masivo (bonus)](docs/deployment.md) | Biblioteca maestra, consola de despliegue, puesta en marcha y estado |
 | [Estructura de la plantilla](docs/template-structure.md) | Auditoría de la pestaña `Monthly Budget` en la que se basa el lector |
-| [Evidencia de pruebas](docs/test-evidence/) | Capturas de las pruebas manuales en la hoja real |
 
 ## Ejemplo de salida
 
@@ -32,10 +31,10 @@ src/                    ← lo que se sube a Apps Script (clasp, rootDir)
 ├── shell/              ← Menu.js · Auth.js · Entrypoints.js (interfaz y acceso)
 ├── core/               ← BudgetReader → VarianceEngine (puro) → ReportWriter o EmailDraft (puro), orquestado por Report.js
 ├── prospr/             ← envoltorios originales de la biblioteca ProsprScript (sin cambios)
-└── tools/              ← Audit.js y Diagnostics.js (solo lectura, se ejecutan desde el editor)
+└── tools/              ← Audit.js: auditoría de la plantilla (solo lectura, se ejecuta desde el editor)
 deploy/                 ← bonus: build de la biblioteca y del cliente + consola de despliegue
 tests/                  ← Jest: unitarios, integración con el CSV real, reglas de arquitectura y deploy/
-docs/                   ← resumen, manual, enfoque técnico, despliegue, auditoría, imágenes y evidencia
+docs/                   ← resumen, manual, enfoque técnico, despliegue, auditoría e imágenes
 ```
 
 ## Instalación
@@ -108,7 +107,7 @@ Detalle y justificación de cada punto en [technical-approach.md](docs/technical
 - reglas de arquitectura;
 - despliegue masivo (60 tests).
 
-**Pruebas manuales** en la hoja real ([evidencia](docs/test-evidence/)):
+**Pruebas manuales** en la hoja real (las capturas del [manual](docs/user-manual.md) son de esas pruebas):
 - Probado en la hoja: creación del código, desbloqueo (MT-02), código incorrecto (MT-03), cancelar (MT-04), bloquear (MT-06), generar (MT-09), regenerar sin duplicar (MT-10) y crear el borrador de Gmail.
 - Cubiertos por tests automáticos: el bloqueo tras 5 fallos, la sesión caducada, la ejecución desde el editor, la pestaña de origen inexistente, la pestaña ajena con el mismo nombre y las sesiones por usuario.
 

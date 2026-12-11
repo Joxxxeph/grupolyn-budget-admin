@@ -45,7 +45,7 @@ Config.js                           → único lugar con umbrales, estructura y 
 
 - **Tests automáticos:** 259 tests (Jest), con cerca del 96 % de cobertura. Usan el export real de la pestaña y dobles en memoria de los servicios de Google.
 - **Reglas del proyecto:** también se verifican con tests: nombres globales únicos, núcleo sin interfaz, acciones privilegiadas protegidas y Gmail usado solo para crear borradores (nunca para enviar).
-- **Pruebas manuales:** las principales se hicieron en la hoja real; las capturas están en `docs/test-evidence/`.
+- **Pruebas manuales:** las principales se hicieron en la hoja real; las capturas del manual de uso son de esas pruebas.
 
 ## Bonus: despliegue masivo
 
